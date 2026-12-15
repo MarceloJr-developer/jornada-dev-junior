@@ -28,7 +28,7 @@ Estudo estruturado em ciclos semanais com 5 pilares:
 ## Status
 
 * **Início:** 23/10/2026
-* **Semana atual:** Semana 04 — Blocos 4 e 5 concluídos, com mini-projeto de estoque de café.
+* **Semana atual:** Semana 07 — Bloco 6 (herança e polimorfismo) concluído, com mini-projeto do cardápio da cafeteria.
 
 
 
