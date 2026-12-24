@@ -69,3 +69,32 @@
 * \- Potencial de post: 3
 * 
 
+24/12/2026 · Semana 08 · Bloco 7: mini-projeto lista de presença do culto
+
+Conceito: equals e hashCode por uma chave normalizada (o nome sem espaços nas pontas e em minúsculas). Assim, o contains reconhece a mesma pessoa digitada de jeitos diferentes, como "Ana Paula" e "  ana paula ".
+
+Erros que cometi:
+
+o contarComInicial comparava 'A' com 'a' (deu 0) e, numa versão com dois if, contava em dobro os nomes que começam com número;
+o relatório deixava uma vírgula sobrando no fim;
+numa correção, criei o Membro antes de testar o nome vazio, e o registrar("   ") estourava com IllegalArgumentException.
+
+Como corrigi:
+
+Character.toLowerCase nos dois lados, com um if só;
+a vírgula vem antes de cada nome, menos do primeiro, com um boolean primeiro;
+o new Membro passou a vir depois do teste do nome vazio.
+java
+boolean primeiro = true;
+for (Membro m : membros) {
+    if (!primeiro) {
+        sb.append(", ");
+    }
+    sb.append(m.getNome());
+    primeiro = false;
+}
+
+Commit: https://github.com/MarceloJr-developer/jornada-dev-junior/commit/465f748
+
+Potencial de post: 3 (problema real da igreja: a mesma pessoa registrada duas vezes)
+
