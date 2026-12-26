@@ -98,3 +98,27 @@ Commit: https://github.com/MarceloJr-developer/jornada-dev-junior/commit/465f748
 
 Potencial de post: 3 (problema real da igreja: a mesma pessoa registrada duas vezes)
 
+26/12/2026 · Semana 08 · Bloco 8: mini-projeto vendas do dia da cafeteria
+
+Conceito: escolher a coleção pelo que ela garante. Usei um LinkedHashMap (café → xícaras), que mantém a ordem da primeira venda, e um HashSet de clientes, que não aceita repetidos. Para somar num Map: put(chave, getOrDefault(chave, 0) + quantidade).
+
+Erros que cometi:
+
+misturei contar (+ 1) com somar (+ quantidade): o put substituía a venda anterior, e eu compensei com +1 e -1 em três lugares até o número bater com a tabela;
+o clientesUnicos() contava os cafés, e não os clientes;
+testei null com cliente.equals(null), que estoura com NullPointerException.
+
+Como corrigi: a soma em uma linha com getOrDefault, return clientes.size(), cliente == null e um método private padronizar(texto) usado em todos os lugares. Também acrescentei testes fora da tabela: uma venda só, o mesmo café com maiúscula diferente e um cliente null.
+
+java
+cafe = padronizar(cafe);
+cliente = padronizar(cliente);
+
+quantidade = quantidade + cafes.getOrDefault(cafe, 0);
+clientes.add(cliente);
+cafes.put(cafe, quantidade);
+
+Commit: https://github.com/MarceloJr-developer/jornada-dev-junior/commit/7f3d749
+
+Potencial de post: 3 (o código que batia com a tabela por coincidência)
+
